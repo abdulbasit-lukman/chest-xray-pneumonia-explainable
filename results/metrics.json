@@ -1,0 +1,493 @@
+{
+  "dataset": {
+    "images": 5824,
+    "filename_proxy_groups": 2789,
+    "normal": 1579,
+    "pneumonia": 4245,
+    "mirror_audit": {
+      "per_source_split": {
+        "train": {
+          "normal": 1104,
+          "pneumonia": 2973
+        },
+        "valid": {
+          "normal": 304,
+          "pneumonia": 861
+        },
+        "test": {
+          "normal": 171,
+          "pneumonia": 411
+        }
+      },
+      "exact_duplicates_removed": 0,
+      "duplicate_examples": [],
+      "pooled_unique_images": 5824,
+      "filename_proxy_groups": 2789,
+      "images_per_proxy_group_max": 31,
+      "proxy_groups_with_multiple_images": 1472,
+      "pooled_per_class": {
+        "normal": 1579,
+        "pneumonia": 4245
+      }
+    },
+    "note": "Pooled from the mirror's train/valid/test zips, exact duplicates removed, then re-split here grouped by a filename-derived patient proxy (personNNNN / IM-NNNN). No official patient IDs: a proxy group may merge two children, and a child under two numbers would not be caught. See src/data.py."
+  },
+  "splits": {
+    "val": {
+      "images": 876,
+      "filename_proxy_groups": 413,
+      "normal": 237,
+      "pneumonia": 639,
+      "metrics_threshold_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.952054794520548,
+        "balanced_accuracy": 0.9405915096769082,
+        "sensitivity_recall_pneumonia": 0.9655712050078247,
+        "specificity_recall_normal": 0.9156118143459916,
+        "precision_pneumonia": 0.9686028257456829,
+        "f1_pneumonia": 0.9670846394984326,
+        "roc_auc": 0.9819040827241933,
+        "brier_score": 0.04027990996837616,
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "pneumonia"
+          ],
+          "matrix_rows_true_cols_pred": [
+            [
+              217,
+              20
+            ],
+            [
+              22,
+              617
+            ]
+          ],
+          "tn": 217,
+          "fp": 20,
+          "fn": 22,
+          "tp": 617
+        },
+        "support": {
+          "normal": 237,
+          "pneumonia": 639
+        }
+      }
+    },
+    "test": {
+      "images": 869,
+      "filename_proxy_groups": 411,
+      "normal": 236,
+      "pneumonia": 633,
+      "metrics_threshold_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.952819332566168,
+        "balanced_accuracy": 0.9516694781374675,
+        "sensitivity_recall_pneumonia": 0.9541864139020537,
+        "specificity_recall_normal": 0.9491525423728814,
+        "precision_pneumonia": 0.9805194805194806,
+        "f1_pneumonia": 0.967173738991193,
+        "roc_auc": 0.9886771360484109,
+        "brier_score": 0.039214298129081726,
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "pneumonia"
+          ],
+          "matrix_rows_true_cols_pred": [
+            [
+              224,
+              12
+            ],
+            [
+              29,
+              604
+            ]
+          ],
+          "tn": 224,
+          "fp": 12,
+          "fn": 29,
+          "tp": 604
+        },
+        "support": {
+          "normal": 236,
+          "pneumonia": 633
+        }
+      }
+    },
+    "train": {
+      "images": 4079,
+      "filename_proxy_groups": 1965,
+      "normal": 1106,
+      "pneumonia": 2973
+    }
+  },
+  "model": {
+    "backbone": "MobileNetV2 (ImageNet-pretrained, frozen), 224x224 input",
+    "head": "Logistic regression (C=1.0, class_weight=balanced) on standardised 1280-d pooled features",
+    "augmentation": "Horizontal flip (training split only, via flipped features)",
+    "split": "70/15/15 grouped by filename-derived patient proxy, zero proxy-group overlap (no official patient IDs)",
+    "seed": 42,
+    "smoke_run": false
+  },
+  "youden_threshold_from_validation": {
+    "threshold": 0.9262968301773071,
+    "validation_metrics": {
+      "threshold": 0.9262968301773071,
+      "accuracy": 0.9440639269406392,
+      "balanced_accuracy": 0.9457320576058319,
+      "sensitivity_recall_pneumonia": 0.9420970266040689,
+      "specificity_recall_normal": 0.9493670886075949,
+      "precision_pneumonia": 0.9804560260586319,
+      "f1_pneumonia": 0.9608938547486033,
+      "roc_auc": 0.9819040827241933,
+      "brier_score": 0.04027990996837616,
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "pneumonia"
+        ],
+        "matrix_rows_true_cols_pred": [
+          [
+            225,
+            12
+          ],
+          [
+            37,
+            602
+          ]
+        ],
+        "tn": 225,
+        "fp": 12,
+        "fn": 37,
+        "tp": 602
+      },
+      "support": {
+        "normal": 237,
+        "pneumonia": 639
+      }
+    },
+    "test_metrics": {
+      "threshold": 0.9262968301773071,
+      "accuracy": 0.9390103567318757,
+      "balanced_accuracy": 0.9488345784132595,
+      "sensitivity_recall_pneumonia": 0.9273301737756714,
+      "specificity_recall_normal": 0.9703389830508474,
+      "precision_pneumonia": 0.9882154882154882,
+      "f1_pneumonia": 0.9568052159739201,
+      "roc_auc": 0.9886771360484109,
+      "brier_score": 0.039214298129081726,
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "pneumonia"
+        ],
+        "matrix_rows_true_cols_pred": [
+          [
+            229,
+            7
+          ],
+          [
+            46,
+            587
+          ]
+        ],
+        "tn": 229,
+        "fp": 7,
+        "fn": 46,
+        "tp": 587
+      },
+      "support": {
+        "normal": 236,
+        "pneumonia": 633
+      }
+    },
+    "note": "Secondary analysis only; threshold selected on validation, never on test."
+  },
+  "majority_class_baseline_test": {
+    "predicted_class": "pneumonia",
+    "accuracy": 0.7284234752589183,
+    "sensitivity": 1.0,
+    "specificity": 0.0
+  },
+  "test_confidence": {
+    "mean_confidence_correct": 0.9892432689666748,
+    "mean_confidence_wrong": 0.8658261895179749,
+    "fraction_predictions_confidence_above_0.99": 0.8906789413118527,
+    "fraction_wrong_predictions_confidence_above_0.99": 0.3902439024390244
+  },
+  "random_split_test": {
+    "images": 873,
+    "filename_proxy_groups": 744,
+    "normal": 237,
+    "pneumonia": 636,
+    "metrics_threshold_0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.9484536082474226,
+      "balanced_accuracy": 0.9434459836000318,
+      "sensitivity_recall_pneumonia": 0.9544025157232704,
+      "specificity_recall_normal": 0.9324894514767933,
+      "precision_pneumonia": 0.9743178170144462,
+      "f1_pneumonia": 0.9642573471008737,
+      "roc_auc": 0.9860149138868985,
+      "brier_score": 0.04495461657643318,
+      "confusion_matrix": {
+        "labels": [
+          "normal",
+          "pneumonia"
+        ],
+        "matrix_rows_true_cols_pred": [
+          [
+            221,
+            16
+          ],
+          [
+            29,
+            607
+          ]
+        ],
+        "tn": 221,
+        "fp": 16,
+        "fn": 29,
+        "tp": 607
+      },
+      "support": {
+        "normal": 237,
+        "pneumonia": 636
+      }
+    },
+    "test_images_sharing_proxy_group_with_train": 578,
+    "test_images_sharing_proxy_group_with_train_fraction": 0.6620847651775487,
+    "note": "Naive image-level split: images sharing a filename patient-proxy group appear in train and test (leakage). Shown only to quantify the leakage effect; the grouped split is the headline."
+  },
+  "gradcam_examples": [
+    {
+      "caption": "Pneumonia, correct",
+      "image_id": "train:PNEUMONIA/person127_bacteria_604_jpeg.rf.a48e37bda9974ac5abb7c4c0ce7de6fc.jpg",
+      "true_class": "pneumonia",
+      "predicted_class": "pneumonia",
+      "p_pneumonia": 0.9001704454421997,
+      "cam_focus": {
+        "peak_region": "lower-centre",
+        "peak_xy_fraction": [
+          0.35625,
+          0.784375
+        ],
+        "mass_left_centre_right": [
+          0.40206744204257133,
+          0.33506082666043036,
+          0.26287173129699826
+        ],
+        "mass_upper_middle_lower": [
+          0.04140849292625263,
+          0.2667256508140234,
+          0.6918658562597239
+        ],
+        "peak_near_border": false
+      }
+    },
+    {
+      "caption": "Normal, correct",
+      "image_id": "train:NORMAL/NORMAL2-IM-0007-0001_jpeg.rf.53ad5d227f6d88164b8a01ed828314c3.jpg",
+      "true_class": "normal",
+      "predicted_class": "normal",
+      "p_pneumonia": 0.09726354479789734,
+      "cam_focus": {
+        "peak_region": "middle-centre",
+        "peak_xy_fraction": [
+          0.6421875,
+          0.4984375
+        ],
+        "mass_left_centre_right": [
+          0.3099373877669342,
+          0.45706166174863255,
+          0.23300095048443314
+        ],
+        "mass_upper_middle_lower": [
+          0.256623365203414,
+          0.5961657783300255,
+          0.14721085646656046
+        ],
+        "peak_near_border": false
+      }
+    },
+    {
+      "caption": "False negative: pneumonia read as normal",
+      "image_id": "train:PNEUMONIA/person791_virus_1422_jpeg.rf.8e4192732463c243ed2727323817a325.jpg",
+      "true_class": "pneumonia",
+      "predicted_class": "normal",
+      "p_pneumonia": 7.304636895355543e-09,
+      "cam_focus": {
+        "peak_region": "lower-centre",
+        "peak_xy_fraction": [
+          0.35625,
+          0.7859375
+        ],
+        "mass_left_centre_right": [
+          0.3260860521282114,
+          0.3935620030860005,
+          0.280351944785788
+        ],
+        "mass_upper_middle_lower": [
+          0.3723050878102977,
+          0.27089503425526107,
+          0.35679987793444135
+        ],
+        "peak_near_border": false
+      }
+    },
+    {
+      "caption": "False positive: normal read as pneumonia",
+      "image_id": "train:NORMAL/NORMAL2-IM-0373-0001_jpeg.rf.cfab55486b33622707eb3ce775e8e047.jpg",
+      "true_class": "normal",
+      "predicted_class": "pneumonia",
+      "p_pneumonia": 0.9999949932098389,
+      "cam_focus": {
+        "peak_region": "upper-centre",
+        "peak_xy_fraction": [
+          0.3515625,
+          0.2125
+        ],
+        "mass_left_centre_right": [
+          0.48217274335595833,
+          0.37490861558483846,
+          0.14291864105920327
+        ],
+        "mass_upper_middle_lower": [
+          0.5876602386869973,
+          0.3043373043821108,
+          0.10800245693089201
+        ],
+        "peak_near_border": false
+      }
+    }
+  ],
+  "gradcam_focus_test": {
+    "all": {
+      "images": 869,
+      "peak_near_border_rate": 0.2761795166858458,
+      "peak_region_counts": {
+        "upper-centre": 148,
+        "lower-centre": 135,
+        "upper-left": 130,
+        "upper-right": 105,
+        "middle-left": 104,
+        "middle-right": 89,
+        "middle-centre": 63,
+        "lower-left": 57,
+        "lower-right": 38
+      },
+      "mean_mass_left_centre_right": [
+        0.35218286573092406,
+        0.3094371001454049,
+        0.33838003412367107
+      ],
+      "mean_mass_upper_middle_lower": [
+        0.37644088381232926,
+        0.3089695165261777,
+        0.314589599661493
+      ]
+    },
+    "true_pneumonia": {
+      "images": 633,
+      "peak_near_border_rate": 0.27330173775671407,
+      "peak_region_counts": {
+        "upper-left": 123,
+        "upper-right": 102,
+        "middle-left": 100,
+        "middle-right": 87,
+        "lower-left": 51,
+        "middle-centre": 51,
+        "lower-centre": 46,
+        "upper-centre": 41,
+        "lower-right": 32
+      },
+      "mean_mass_left_centre_right": [
+        0.3810217754681928,
+        0.26415432168904157,
+        0.3548239028427656
+      ],
+      "mean_mass_upper_middle_lower": [
+        0.38104794515827783,
+        0.3207898594722842,
+        0.2981621953694379
+      ]
+    },
+    "true_normal": {
+      "images": 236,
+      "peak_near_border_rate": 0.2838983050847458,
+      "peak_region_counts": {
+        "upper-centre": 107,
+        "lower-centre": 89,
+        "middle-centre": 12,
+        "upper-left": 7,
+        "lower-left": 6,
+        "lower-right": 6,
+        "middle-left": 4,
+        "upper-right": 3,
+        "middle-right": 2
+      },
+      "mean_mass_left_centre_right": [
+        0.2748310442746058,
+        0.4308947220220064,
+        0.29427423370338784
+      ],
+      "mean_mass_upper_middle_lower": [
+        0.3640838082530688,
+        0.27726495260717177,
+        0.3586512391397594
+      ]
+    },
+    "correct": {
+      "images": 828,
+      "peak_near_border_rate": 0.2753623188405797,
+      "peak_region_counts": {
+        "upper-centre": 138,
+        "upper-left": 128,
+        "lower-centre": 122,
+        "upper-right": 104,
+        "middle-left": 101,
+        "middle-right": 84,
+        "middle-centre": 59,
+        "lower-left": 56,
+        "lower-right": 36
+      },
+      "mean_mass_left_centre_right": [
+        0.35534246553361515,
+        0.3060364007074946,
+        0.3386211337588903
+      ],
+      "mean_mass_upper_middle_lower": [
+        0.3772619075655382,
+        0.30849396238493243,
+        0.31424413004952945
+      ]
+    },
+    "wrong": {
+      "images": 41,
+      "peak_near_border_rate": 0.2926829268292683,
+      "peak_region_counts": {
+        "lower-centre": 13,
+        "upper-centre": 10,
+        "middle-right": 5,
+        "middle-centre": 4,
+        "middle-left": 3,
+        "lower-right": 2,
+        "upper-left": 2,
+        "lower-left": 1,
+        "upper-right": 1
+      },
+      "mean_mass_left_centre_right": [
+        0.2883743623985293,
+        0.3781146400134459,
+        0.3335109975880247
+      ],
+      "mean_mass_upper_middle_lower": [
+        0.35986020899142807,
+        0.31857339040303395,
+        0.321566400605538
+      ]
+    },
+    "note": "Grad-CAM for the predicted class on every test image. Descriptive only: this dataset has no expert masks, so focus location cannot be scored against ground truth. Peak near the border would suggest shortcut cues (markers, collimation edges, text)."
+  }
+}
